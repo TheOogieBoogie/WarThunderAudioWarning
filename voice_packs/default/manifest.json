@@ -1,0 +1,24 @@
+{
+  "pack_name": "default",
+  "label": "Military Betty",
+  "style": "military",
+  "pitch_shift": 1.0,
+  "tts_engine_used": "neural",
+  "neural_voice": "en-US-AriaNeural",
+  "voice_name": "en-US-AriaNeural",
+  "sapi_used": false,
+  "neural_used": true,
+  "speech_rate": 1,
+  "radio_filter": true,
+  "include_chimes": true,
+  "phrases": {
+    "wing_rip": "Overspeed! Overspeed!",
+    "stall": "Stall! Stall!",
+    "over_g": "Over G! Over G!",
+    "high_aoa": "Angle of attack! High alpha!",
+    "gear_overspeed": "Gear! Retract landing gear!",
+    "water_overheat": "Engine coolant overheat!",
+    "oil_overheat": "Oil temperature high!",
+    "low_fuel": "Bingo fuel! Low fuel!"
+  }
+}

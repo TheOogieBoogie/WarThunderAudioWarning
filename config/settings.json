@@ -1,0 +1,20 @@
+{
+  "wt_url": "http://127.0.0.1:8111",
+  "poll_hz": 10.0,
+  "web_host": "127.0.0.1",
+  "web_port": 8765,
+  "volume": 0.85,
+  "muted": false,
+  "active_voice_pack": "default",
+  "tts_engine": "neural",
+  "neural_voice": "en-US-AriaNeural",
+  "sapi_voice": "Microsoft Zira Desktop",
+  "speech_rate": 1,
+  "radio_filter": true,
+  "include_chimes": true,
+  "open_browser": true,
+  "manual_profile": "",
+  "speed_unit": "mph",
+  "auto_check_updates": true,
+  "update_repo": "TheOogieBoogie/WarThunderAudioWarning"
+}

@@ -1,0 +1,317 @@
+{
+  "presets": {
+    "prop": {
+      "label": "WWII Piston / Prop",
+      "thresholds": {
+        "airborne_min_ias_kmh": 80.0,
+        "high_aoa_deg": 14.0,
+        "stall_aoa_deg": 18.0,
+        "stall_ias_kmh": 155.0,
+        "wing_rip_ias_kmh": 680.0,
+        "wing_rip_mach": 0.78,
+        "gear_max_ias_kmh": 260.0,
+        "oil_overheat_c": 105.0,
+        "water_overheat_c": 112.0,
+        "low_fuel_pct": 15.0,
+        "max_g": 8.5
+      },
+      "alerts": {
+        "wing_rip": {
+          "enabled": true,
+          "sustain_sec": 0.2,
+          "cooldown_sec": 2.5,
+          "phrase": "Overspeed! Overspeed!"
+        },
+        "stall": {
+          "enabled": true,
+          "sustain_sec": 0.35,
+          "cooldown_sec": 2.5,
+          "phrase": "Stall! Stall!"
+        },
+        "over_g": {
+          "enabled": true,
+          "sustain_sec": 0.4,
+          "cooldown_sec": 3.5,
+          "phrase": "Over G! Over G!"
+        },
+        "high_aoa": {
+          "enabled": true,
+          "sustain_sec": 0.35,
+          "cooldown_sec": 4.0,
+          "phrase": "Angle of attack! High alpha!"
+        },
+        "gear_overspeed": {
+          "enabled": true,
+          "sustain_sec": 0.4,
+          "cooldown_sec": 4.0,
+          "phrase": "Gear! Retract landing gear!"
+        },
+        "water_overheat": {
+          "enabled": true,
+          "sustain_sec": 1.5,
+          "cooldown_sec": 12.0,
+          "phrase": "Engine coolant overheat!"
+        },
+        "oil_overheat": {
+          "enabled": true,
+          "sustain_sec": 1.5,
+          "cooldown_sec": 12.0,
+          "phrase": "Oil temperature high!"
+        },
+        "low_fuel": {
+          "enabled": true,
+          "sustain_sec": 2.0,
+          "cooldown_sec": 20.0,
+          "phrase": "Bingo fuel! Low fuel!"
+        }
+      }
+    },
+    "early_jet": {
+      "label": "Early / Subsonic Jet",
+      "thresholds": {
+        "airborne_min_ias_kmh": 130.0,
+        "high_aoa_deg": 15.0,
+        "stall_aoa_deg": 20.0,
+        "stall_ias_kmh": 200.0,
+        "wing_rip_ias_kmh": 950.0,
+        "wing_rip_mach": 0.92,
+        "gear_max_ias_kmh": 360.0,
+        "oil_overheat_c": 115.0,
+        "water_overheat_c": 120.0,
+        "low_fuel_pct": 15.0,
+        "max_g": 9.5
+      },
+      "alerts": {
+        "wing_rip": {
+          "enabled": true,
+          "sustain_sec": 0.2,
+          "cooldown_sec": 2.5,
+          "phrase": "Overspeed! Overspeed!"
+        },
+        "stall": {
+          "enabled": true,
+          "sustain_sec": 0.35,
+          "cooldown_sec": 2.5,
+          "phrase": "Stall! Stall!"
+        },
+        "over_g": {
+          "enabled": true,
+          "sustain_sec": 0.4,
+          "cooldown_sec": 3.5,
+          "phrase": "Over G! Over G!"
+        },
+        "high_aoa": {
+          "enabled": true,
+          "sustain_sec": 0.35,
+          "cooldown_sec": 4.0,
+          "phrase": "Angle of attack! High alpha!"
+        },
+        "gear_overspeed": {
+          "enabled": true,
+          "sustain_sec": 0.4,
+          "cooldown_sec": 4.0,
+          "phrase": "Gear! Retract landing gear!"
+        },
+        "water_overheat": {
+          "enabled": true,
+          "sustain_sec": 1.5,
+          "cooldown_sec": 12.0,
+          "phrase": "Engine coolant overheat!"
+        },
+        "oil_overheat": {
+          "enabled": true,
+          "sustain_sec": 1.5,
+          "cooldown_sec": 12.0,
+          "phrase": "Oil temperature high!"
+        },
+        "low_fuel": {
+          "enabled": true,
+          "sustain_sec": 2.0,
+          "cooldown_sec": 20.0,
+          "phrase": "Bingo fuel! Low fuel!"
+        }
+      }
+    },
+    "modern_jet": {
+      "label": "Supersonic / Modern Jet",
+      "thresholds": {
+        "airborne_min_ias_kmh": 160.0,
+        "high_aoa_deg": 18.0,
+        "stall_aoa_deg": 26.0,
+        "stall_ias_kmh": 220.0,
+        "wing_rip_ias_kmh": 1320.0,
+        "wing_rip_mach": 1.25,
+        "gear_max_ias_kmh": 450.0,
+        "oil_overheat_c": 125.0,
+        "water_overheat_c": 130.0,
+        "low_fuel_pct": 15.0,
+        "max_g": 10.5
+      },
+      "alerts": {
+        "wing_rip": {
+          "enabled": true,
+          "sustain_sec": 0.2,
+          "cooldown_sec": 2.5,
+          "phrase": "Overspeed! Overspeed!"
+        },
+        "stall": {
+          "enabled": true,
+          "sustain_sec": 0.35,
+          "cooldown_sec": 2.5,
+          "phrase": "Stall! Stall!"
+        },
+        "over_g": {
+          "enabled": true,
+          "sustain_sec": 0.4,
+          "cooldown_sec": 3.5,
+          "phrase": "Over G! Over G!"
+        },
+        "high_aoa": {
+          "enabled": true,
+          "sustain_sec": 0.35,
+          "cooldown_sec": 4.0,
+          "phrase": "Angle of attack! High alpha!"
+        },
+        "gear_overspeed": {
+          "enabled": true,
+          "sustain_sec": 0.4,
+          "cooldown_sec": 4.0,
+          "phrase": "Gear! Retract landing gear!"
+        },
+        "water_overheat": {
+          "enabled": true,
+          "sustain_sec": 1.5,
+          "cooldown_sec": 12.0,
+          "phrase": "Engine coolant overheat!"
+        },
+        "oil_overheat": {
+          "enabled": true,
+          "sustain_sec": 1.5,
+          "cooldown_sec": 12.0,
+          "phrase": "Oil temperature high!"
+        },
+        "low_fuel": {
+          "enabled": true,
+          "sustain_sec": 2.0,
+          "cooldown_sec": 20.0,
+          "phrase": "Bingo fuel! Low fuel!"
+        }
+      }
+    }
+  },
+  "aircraft_overrides": {
+    "bf-109f-4": {
+      "base_preset": "prop",
+      "thresholds": {
+        "wing_rip_ias_kmh": 750.0,
+        "gear_max_ias_kmh": 270.0,
+        "oil_overheat_c": 108.0,
+        "water_overheat_c": 115.0
+      }
+    },
+    "spitfire_mk9": {
+      "base_preset": "prop",
+      "thresholds": {
+        "wing_rip_ias_kmh": 710.0,
+        "gear_max_ias_kmh": 250.0,
+        "oil_overheat_c": 102.0,
+        "water_overheat_c": 118.0
+      }
+    },
+    "p-51d-30_usaaf_korea": {
+      "base_preset": "prop",
+      "thresholds": {
+        "wing_rip_ias_kmh": 795.0,
+        "gear_max_ias_kmh": 280.0,
+        "oil_overheat_c": 100.0,
+        "water_overheat_c": 120.0
+      }
+    },
+    "a2d-1": {
+      "base_preset": "prop",
+      "thresholds": {
+        "wing_rip_ias_kmh": 790.0,
+        "wing_rip_mach": 0.78,
+        "gear_max_ias_kmh": 340.0,
+        "oil_overheat_c": 105.0,
+        "max_g": 9.0,
+        "stall_ias_kmh": 175.0
+      }
+    },
+    "a-4e_early": {
+      "base_preset": "early_jet",
+      "thresholds": {
+        "wing_rip_ias_kmh": 1120.0,
+        "wing_rip_mach": 0.96,
+        "gear_max_ias_kmh": 410.0,
+        "oil_overheat_c": 115.0,
+        "max_g": 10.0,
+        "high_aoa_deg": 16.0,
+        "stall_aoa_deg": 22.0
+      }
+    },
+    "f-84f": {
+      "base_preset": "early_jet",
+      "thresholds": {
+        "wing_rip_ias_kmh": 1130.0,
+        "wing_rip_mach": 0.98,
+        "gear_max_ias_kmh": 400.0,
+        "oil_overheat_c": 115.0,
+        "max_g": 9.5
+      }
+    },
+    "f-86f-2": {
+      "base_preset": "early_jet",
+      "thresholds": {
+        "wing_rip_ias_kmh": 1090.0,
+        "wing_rip_mach": 0.98,
+        "gear_max_ias_kmh": 380.0,
+        "max_g": 10.0
+      }
+    },
+    "f_16c_block_50": {
+      "base_preset": "modern_jet",
+      "thresholds": {
+        "wing_rip_ias_kmh": 1470.0,
+        "wing_rip_mach": 1.35,
+        "high_aoa_deg": 20.0,
+        "stall_aoa_deg": 26.0,
+        "gear_max_ias_kmh": 540.0,
+        "max_g": 11.0
+      }
+    },
+    "f_14b": {
+      "base_preset": "modern_jet",
+      "thresholds": {
+        "wing_rip_ias_kmh": 1450.0,
+        "wing_rip_mach": 1.45,
+        "high_aoa_deg": 18.0,
+        "stall_aoa_deg": 25.0,
+        "gear_max_ias_kmh": 500.0,
+        "max_g": 10.0
+      }
+    },
+    "mig_29_9_13": {
+      "base_preset": "modern_jet",
+      "thresholds": {
+        "wing_rip_ias_kmh": 1480.0,
+        "wing_rip_mach": 1.4,
+        "high_aoa_deg": 20.0,
+        "stall_aoa_deg": 27.0,
+        "gear_max_ias_kmh": 510.0,
+        "max_g": 10.5
+      }
+    },
+    "su_27": {
+      "base_preset": "modern_jet",
+      "thresholds": {
+        "wing_rip_ias_kmh": 1400.0,
+        "wing_rip_mach": 1.4,
+        "high_aoa_deg": 22.0,
+        "stall_aoa_deg": 30.0,
+        "gear_max_ias_kmh": 500.0,
+        "max_g": 10.5
+      }
+    }
+  }
+}

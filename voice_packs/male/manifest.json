@@ -1,0 +1,24 @@
+{
+  "pack_name": "male",
+  "label": "Tactical Male",
+  "style": "male",
+  "pitch_shift": 1.0,
+  "tts_engine_used": "neural",
+  "neural_voice": "en-US-ChristopherNeural",
+  "voice_name": "en-US-ChristopherNeural",
+  "sapi_used": false,
+  "neural_used": true,
+  "speech_rate": 1,
+  "radio_filter": true,
+  "include_chimes": true,
+  "phrases": {
+    "wing_rip": "Overspeed! Overspeed! Throttle back!",
+    "stall": "Stall warning! Nose down!",
+    "over_g": "Over G! Ease off the stick!",
+    "high_aoa": "High alpha! Watch your angle of attack!",
+    "gear_overspeed": "Check gear! Retract landing gear!",
+    "water_overheat": "Caution! Coolant overheat!",
+    "oil_overheat": "Caution! Oil temperature critical!",
+    "low_fuel": "Bingo fuel! Return to base!"
+  }
+}

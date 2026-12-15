@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WT BETTY // War Thunder Voice Warning System</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="cockpit-shell">
+    <!-- Top Avionics Status Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="/favicon.png" alt="WT Betty" class="brand-icon" />
+        <div class="brand-dot" id="masterLight"></div>
+        <div>
+          <h1>WT BETTY <span class="brand-sub">// VOICE WARNING SYSTEM</span></h1>
+          <div class="brand-meta">
+            <span id="connBadge" class="badge badge-warn">WAITING FOR :8111</span>
+            <span id="aircraftBadge" class="badge badge-neutral">AIRCRAFT: --</span>
+            <span id="profileBadge" class="badge badge-cyan">PROFILE: PROP</span>
+            <span id="versionBadge" class="badge badge-neutral">v1.0.0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="control-group">
+          <label for="manualProfileSelect">PROFILE LOCK</label>
+          <select id="manualProfileSelect">
+            <option value="">Auto-Detect</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="voicePackSelect">VOICE PACK</label>
+          <select id="voicePackSelect"></select>
+        </div>
+        <div class="control-group volume-group">
+          <label for="volumeSlider">VOL <span id="volumeValue">85%</span></label>
+          <input type="range" id="volumeSlider" min="0" max="100" value="85" />
+        </div>
+        <button id="unitToggleBtn" class="btn btn-unit" title="Toggle Speed Units (KM/H vs MPH)">UNITS: KM/H</button>
+        <button id="muteBtn" class="btn btn-mute" title="Toggle Master Audio Mute">AUDIO ON</button>
+      </div>
+    </header>
+
+    <!-- Update Available Banner -->
+    <div id="updateBanner" class="update-banner hidden">
+      <div class="update-banner-text">
+        <strong id="updateBannerTitle">NEW UPDATE AVAILABLE</strong>
+        <span id="updateBannerNotes" class="muted"></span>
+      </div>
+      <div class="update-banner-actions">
+        <a id="updateReleaseLink" href="#" target="_blank" rel="noopener" class="btn btn-secondary">RELEASE NOTES</a>
+        <button id="bannerInstallUpdateBtn" class="btn btn-primary">INSTALL UPDATE &amp; RESTART</button>
+      </div>
+    </div>
+
+    <!-- Master Warning / Caution Annunciator Panel -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>MASTER WARNING &amp; CAUTION ANNUNCIATOR</h2>
+        <span class="panel-hint">Click TEST on any tile to audition cockpit callout</span>
+      </div>
+      <div id="annunciatorGrid" class="annunciator-grid"></div>
+    </section>
+
+    <!-- Live Flight Telemetry HUD Strip -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>LIVE FLIGHT TELEMETRY HUD</h2>
+        <span id="telemetrySourceTag" class="panel-hint">POLLING /state &amp; /indicators</span>
+      </div>
+      <div class="hud-grid">
+        <div class="hud-card">
+          <div class="hud-label">IAS / MACH</div>
+          <div class="hud-value"><span id="hudIas">0</span> <span class="unit" id="hudIasUnit">km/h</span></div>
+          <div class="hud-sub">M <span id="hudMach">0.00</span> &nbsp;|&nbsp; TAS <span id="hudTas">0</span></div>
+        </div>
+
+        <div class="hud-card">
+          <div class="hud-label">ANGLE OF ATTACK (AoA)</div>
+          <div class="hud-value"><span id="hudAoa">0.0</span><span class="unit">&deg;</span></div>
+          <div class="aoa-bar-wrap">
+            <div class="aoa-bar-bg">
+              <div id="aoaBarFill" class="aoa-bar-fill"></div>
+            </div>
+            <div class="aoa-markers">
+              <span>0&deg;</span>
+              <span id="aoaHighMark">HI 14&deg;</span>
+              <span id="aoaStallMark">STALL 18&deg;</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-card">
+          <div class="hud-label">G-LOAD (Ny)</div>
+          <div class="hud-value"><span id="hudG">1.0</span> <span class="unit">G</span></div>
+          <div class="hud-sub">LIMIT <span id="hudGLimit">8.5</span> G</div>
+        </div>
+
+        <div class="hud-card">
+          <div class="hud-label">ALTITUDE / CLIMB</div>
+          <div class="hud-value"><span id="hudAlt">0</span> <span class="unit">m</span></div>
+          <div class="hud-sub">Vy <span id="hudVy">0.0</span> m/s</div>
+        </div>
+
+        <div class="hud-card">
+          <div class="hud-label">LANDING GEAR</div>
+          <div class="hud-value" id="hudGear">--</div>
+          <div class="hud-sub">MAX <span id="hudGearLimit">260</span> <span id="hudGearUnit">km/h</span></div>
+        </div>
+
+        <div class="hud-card">
+          <div class="hud-label">OIL TEMP (MAX)</div>
+          <div class="hud-value" id="hudOil">--</div>
+          <div class="hud-sub">LIMIT <span id="hudOilLimit">105</span>&deg;C</div>
+        </div>
+
+        <div class="hud-card">
+          <div class="hud-label">COOLANT TEMP (MAX)</div>
+          <div class="hud-value" id="hudWater">--</div>
+          <div class="hud-sub">LIMIT <span id="hudWaterLimit">112</span>&deg;C</div>
+        </div>
+
+        <div class="hud-card">
+          <div class="hud-label">FUEL REMAINING</div>
+          <div class="hud-value"><span id="hudFuelPct">--</span></div>
+          <div class="fuel-bar-bg"><div id="fuelBarFill" class="fuel-bar-fill"></div></div>
+          <div class="hud-sub"><span id="hudFuelKg">--</span> kg</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Lower Deck: Tabs + Event Log -->
+    <div class="lower-deck">
+      <section class="panel deck-main">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="simTab">FLIGHT SIMULATOR</button>
+          <button class="tab-btn" data-tab="profileTab">THRESHOLDS &amp; PROFILES</button>
+          <button class="tab-btn" data-tab="voiceTab">VOICE PACK &amp; SETTINGS</button>
+        </div>
+
+        <!-- TAB 1: FLIGHT SIMULATOR -->
+        <div id="simTab" class="tab-content active">
+          <div class="sim-header">
+            <div>
+              <strong>Mock Telemetry Test Bench</strong>
+              <p class="muted">Drive live mock <code>/state</code> &amp; <code>/indicators</code> data through the alert engine without War Thunder running.</p>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="simEnableToggle" />
+              <span class="toggle-slider"></span>
+              <span class="toggle-label" id="simToggleText">SIMULATOR OFF</span>
+            </label>
+          </div>
+
+          <div class="scenario-grid" id="scenarioButtons"></div>
+
+          <div class="sim-controls-grid">
+            <div class="slider-item">
+              <label>Aircraft Type</label>
+              <select id="simAircraft">
+                <option value="bf-109f-4">bf-109f-4 (Prop Override)</option>
+                <option value="spitfire_mk9">spitfire_mk9 (Prop Override)</option>
+                <option value="p-51d-30_usaaf_korea">p-51d-30_usaaf_korea (Prop)</option>
+                <option value="f-86f-2">f-86f-2 (Early Jet)</option>
+                <option value="f_16c_block_50">f_16c_block_50 (Modern Jet)</option>
+                <option value="f_14b">f_14b (Modern Jet)</option>
+                <option value="mig_29_9_13">mig_29_9_13 (Modern Jet)</option>
+                <option value="su_27">su_27 (Modern Jet)</option>
+              </select>
+            </div>
+
+            <div class="slider-item">
+              <label>IAS: <span id="simIasVal">420</span> <span id="simIasUnit">km/h</span></label>
+              <input type="range" id="simIas" min="0" max="1650" step="5" value="420" />
+            </div>
+
+            <div class="slider-item">
+              <label>Mach: <span id="simMachVal">0.37</span></label>
+              <input type="range" id="simMach" min="0" max="1.6" step="0.01" value="0.37" />
+            </div>
+
+            <div class="slider-item">
+              <label>AoA: <span id="simAoaVal">3.0</span>&deg;</label>
+              <input type="range" id="simAoa" min="-10" max="35" step="0.5" value="3.0" />
+            </div>
+
+            <div class="slider-item">
+              <label>G-Load (Ny): <span id="simGVal">1.0</span> G</label>
+              <input type="range" id="simG" min="-3" max="14" step="0.1" value="1.0" />
+            </div>
+
+            <div class="slider-item">
+              <label>Landing Gear: <span id="simGearVal">0</span>%</label>
+              <input type="range" id="simGear" min="0" max="100" step="10" value="0" />
+            </div>
+
+            <div class="slider-item">
+              <label>Oil Temp: <span id="simOilVal">78</span>&deg;C</label>
+              <input type="range" id="simOil" min="40" max="150" step="1" value="78" />
+            </div>
+
+            <div class="slider-item">
+              <label>Water/Coolant Temp: <span id="simWaterVal">84</span>&deg;C</label>
+              <input type="range" id="simWater" min="40" max="150" step="1" value="84" />
+            </div>
+
+            <div class="slider-item">
+              <label>Fuel: <span id="simFuelVal">65</span>%</label>
+              <input type="range" id="simFuel" min="0" max="100" step="1" value="65" />
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: THRESHOLDS & PROFILES -->
+        <div id="profileTab" class="tab-content">
+          <div class="profile-toolbar">
+            <div class="control-group">
+              <label for="profileAircraftInput">AIRCRAFT ID</label>
+              <input type="text" id="profileAircraftInput" placeholder="e.g. bf-109f-4" />
+            </div>
+            <div class="control-group">
+              <label for="profileBasePreset">BASE CLASS PRESET</label>
+              <select id="profileBasePreset">
+                <option value="prop">WWII Piston / Prop</option>
+                <option value="early_jet">Early / Subsonic Jet</option>
+                <option value="modern_jet">Supersonic / Modern Jet</option>
+              </select>
+            </div>
+            <div class="profile-actions">
+              <button id="loadActiveProfileBtn" class="btn btn-secondary">LOAD ACTIVE</button>
+              <button id="saveOverrideBtn" class="btn btn-primary">SAVE AIRCRAFT OVERRIDE</button>
+              <button id="savePresetBtn" class="btn btn-secondary">SAVE BASE PRESET</button>
+              <button id="deleteOverrideBtn" class="btn btn-danger">REVERT OVERRIDE</button>
+            </div>
+          </div>
+
+          <h3 class="section-sub">FLIGHT ENVELOPE THRESHOLDS</h3>
+          <div class="threshold-grid" id="thresholdFields"></div>
+
+          <h3 class="section-sub">PER-ALERT TIMING &amp; CALLOUT PHRASES</h3>
+          <div class="alert-config-table" id="alertConfigRows"></div>
+          <div id="profileSaveMsg" class="status-msg"></div>
+        </div>
+
+        <!-- TAB 3: VOICE PACK & SETTINGS -->
+        <div id="voiceTab" class="tab-content">
+          <div class="settings-grid">
+            <div class="control-group">
+              <label for="ttsEngineSelect">TTS ENGINE</label>
+              <select id="ttsEngineSelect">
+                <option value="neural">Realistic Neural (Edge TTS)</option>
+                <option value="sapi">Offline Windows SAPI5</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="neuralVoiceSelect">REALISTIC NEURAL VOICE</label>
+              <select id="neuralVoiceSelect"></select>
+            </div>
+            <div class="control-group">
+              <label for="sapiVoiceSelect">OFFLINE SAPI VOICE (FALLBACK)</label>
+              <select id="sapiVoiceSelect"></select>
+            </div>
+            <div class="control-group">
+              <label for="speechRateSlider">SPEECH RATE (<span id="speechRateVal">+1</span>)</label>
+              <input type="range" id="speechRateSlider" min="-3" max="4" step="1" value="1" />
+            </div>
+            <div class="control-group checkbox-group">
+              <label><input type="checkbox" id="radioFilterToggle" checked /> Cockpit Radio Bandpass Filter (350–3400 Hz)</label>
+              <label><input type="checkbox" id="includeChimesToggle" checked /> Prepend Military Warning Chimes</label>
+            </div>
+            <div class="control-group">
+              <label for="wtUrlInput">WAR THUNDER TELEMETRY URL</label>
+              <input type="text" id="wtUrlInput" value="http://127.0.0.1:8111" />
+            </div>
+            <div class="control-group">
+              <label for="pollHzInput">POLL RATE (Hz)</label>
+              <input type="number" id="pollHzInput" min="1" max="30" step="1" value="10" />
+            </div>
+          </div>
+
+          <div class="voice-actions">
+            <button id="saveSettingsBtn" class="btn btn-secondary">SAVE SETTINGS</button>
+            <button id="regenVoicesBtn" class="btn btn-primary">REGENERATE VOICE PACK WAVs</button>
+            <span id="voiceActionMsg" class="status-msg"></span>
+          </div>
+
+          <div class="custom-wav-help">
+            <h3>APP UPDATES (GITHUB RELEASES)</h3>
+            <p>
+              Current: <strong id="updateCurrentVer">v1.0.0</strong> &nbsp;|&nbsp;
+              Latest: <strong id="updateLatestVer">--</strong> &nbsp;|&nbsp;
+              <span id="updateStatusText" class="muted">Not checked yet</span>
+            </p>
+            <div class="voice-actions" style="margin-bottom: 10px;">
+              <label style="display:flex;align-items:center;gap:6px;font-size:0.8rem;">
+                <input type="checkbox" id="autoUpdateToggle" checked /> Auto-check for updates on startup
+              </label>
+              <button id="checkUpdateBtn" class="btn btn-secondary">CHECK FOR UPDATES</button>
+              <button id="installUpdateBtn" class="btn btn-primary hidden">INSTALL UPDATE &amp; RESTART</button>
+            </div>
+          </div>
+
+          <div class="custom-wav-help" style="margin-top: 12px;">
+            <h3>DROP-IN CUSTOM WAV OVERRIDES</h3>
+            <p>Drop your own 16-bit PCM <code>.wav</code> files into <code>voice_packs/&lt;pack&gt;/custom/</code> using these exact filenames to override the generated voice:</p>
+            <div class="filename-chips">
+              <code>wing_rip.wav</code>
+              <code>stall.wav</code>
+              <code>over_g.wav</code>
+              <code>high_aoa.wav</code>
+              <code>gear_overspeed.wav</code>
+              <code>water_overheat.wav</code>
+              <code>oil_overheat.wav</code>
+              <code>low_fuel.wav</code>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Flight Warning Log -->
+      <aside class="panel deck-log">
+        <div class="panel-header">
+          <h2>WARNING RECORDER LOG</h2>
+        </div>
+        <div id="eventLog" class="event-log"></div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
