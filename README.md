@@ -1,4 +1,4 @@
-# War Thunder Custom "Bitching Betty" Voice Warning System
+# War Thunder Custom "B*tching Betty" Voice Warning System
 
 A zero-dependency Python cockpit voice warning system for **War Thunder**. It polls War Thunder's built-in local telemetry server (`http://127.0.0.1:8111/state` and `/indicators`) and triggers prioritized cockpit audio callouts when your aircraft hits critical flight thresholds.
 
